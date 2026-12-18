@@ -1,5 +1,5 @@
 # Evidence
 
-Run `pwsh ./scripts/test.ps1` to generate labelled build, REST CRUD, rule-boundary, capacity rejection, gRPC failure, SOAP/WSDL, WebSocket and JWT/role test logs under `logs/`.
+The logs in this directory record the successful runs of `scripts/test.ps1`, Docker Compose, `scripts/build-deploy.ps1`, and `scripts/test-k8s.ps1`. The pipeline log records commit `39ad467`, images tagged with that commit, Secret creation, and Deployment rollouts. The Kubernetes integration log records API tests through local port-forwards.
 
-Container and Kubernetes execution logs must be captured by running `pwsh ./scripts/build-deploy.ps1` on a host with Docker and a configured local Kubernetes context. Those runtime services were unavailable in the environment used to prepare this repository, so no deployment log or screenshot is represented as completed evidence here. For a live demonstration, capture the terminal output of the deployment, rollout and port-forward checks, plus the requested code/config change and its test.
+The course's individual demonstration still needs to be performed live: capture the requested code or configuration change and its relevant test during the demonstration. The saved execution logs do not claim that instructor access or the live demonstration was completed.

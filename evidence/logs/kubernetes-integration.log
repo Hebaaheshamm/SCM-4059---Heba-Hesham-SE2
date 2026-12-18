@@ -1,0 +1,39 @@
+PASS: REST rejects a missing token
+PASS: runtime OpenAPI document is available
+PASS: OpenAPI example document is available
+PASS: REST rejects an invalid signature
+PASS: REST validates JWT issuer
+PASS: REST validates JWT expiry
+PASS: REST validates JWT audience
+PASS: WebSocket handshake rejects a missing token
+PASS: WebSocket handshake rejects an invalid token
+PASS: initial R1 capacity is 4079
+PASS: rental-days upper boundary rejects 5
+PASS: REST creates a rental and reserves credits
+PASS: credit rule equals quantity × days
+PASS: REST reads transaction by ID
+PASS: SOAP availability request succeeds: OK <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm:4059:equipment"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4059-R1</ResourceId><ResourceName>Rental credits 1</ResourceName><Capacity>4079</Capacity><RemainingCapacity>4077</RemainingCapacity></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+PASS: SOAP availability reflects a REST-created rental
+PASS: SOAP returns a Fault for an invalid resource ID
+PASS: insufficient capacity is rejected
+PASS: rejected insufficient-capacity request leaves state unchanged
+PASS: valid non-admin token cannot update
+PASS: valid non-admin token cannot delete
+PASS: administrator updates a rental through REST: OK {"id":"f4d4ebbd63984d4194a6c301afa7ecf6","resourceId":"4059-R1","equipmentName":"Camera kit","renter":"demo-user","quantity":2,"rentalDays":2,"credits":4,"status":"Active","createdAt":"2026-12-18T19:17:16.7258903+00:00","updatedAt":"2026-12-18T19:17:16.8389984+00:00"}
+PASS: update adjusts reserved credits
+PASS: administrator cancels and releases a rental
+PASS: duplicate release is rejected
+PASS: cancel and rejected duplicate release preserve capacity
+PASS: cancelled transaction remains readable
+PASS: WebSocket reports an invalid resource subscription
+PASS: WebSocket acknowledges a valid subscription
+PASS: WebSocket test rental is created
+PASS: WebSocket delivers created event on the subscribed connection
+PASS: WebSocket test rental is updated
+PASS: WebSocket delivers updated event
+PASS: WebSocket test rental is cancelled
+PASS: WebSocket delivers cancellation event
+PASS: SOAP WSDL is available
+PASS: administrator can reset initial state
+PASS: reset restores all personalised seed capacity
+RESULT: all integration checks passed

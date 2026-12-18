@@ -1,0 +1,40 @@
+**********************
+PowerShell transcript start
+Start time: 20261218211416
+Username: LAPTOP-BJ3R278M\heba hesham
+RunAs User: LAPTOP-BJ3R278M\heba hesham
+Configuration Name:
+Machine: LAPTOP-BJ3R278M (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1216-1161-0_26.1216.1161.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -NoProfile -File .\scripts\build-deploy.ps1
+Process ID: 22672
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+Service health: {"status":"ok","service":"rental"}
+
+
+RESULT: build and all local REST, gRPC, SOAP, WebSocket, JWT, and role checks passed.
+
+
+
+
+
+
+
+
+
+
+
+RESULT: pipeline passed for commit 39ad467 with image tag 1.0.39ad467.
+**********************
+PowerShell transcript end
+End time: 20261218211510
+**********************

@@ -93,6 +93,14 @@ pwsh .\scripts\build-deploy.ps1
 
 The script requires a Git commit, runs the complete local test stage first, stops on any failure, builds commit-tagged images, loads them into a `kind` cluster when applicable, applies the namespace and Secret, deploys both services, and waits for rollout. It writes a labelled pipeline log under `evidence/logs/`.
 
+The local Kubernetes API checks use loopback port-forwards and save a second labelled log:
+
+```powershell
+pwsh .\scripts\test-k8s.ps1
+```
+
+This script creates a new ephemeral runtime signing key, updates the local Kubernetes Secret, restarts Rental, and then checks REST, gRPC, SOAP, WebSocket, JWT, and role behavior through the port-forwards on 5101/5102. The key is kept in process memory and the Kubernetes Secret; it is not written to a repository file.
+
 For local API testing after deployment, run separate terminals:
 
 ```powershell
@@ -113,4 +121,4 @@ No external application source code was copied into this repository. NuGet depen
 
 ## Scope of current evidence
 
-The build and executable local service checks are recorded by `scripts/test.ps1`. Docker and Kubernetes are included as reproducible source manifests and automation, but their deployment/pipeline results must be captured on a host with the Docker daemon and local cluster running. The environment used to prepare the repository had Docker Desktop installed but stopped, and no Kubernetes context configured; no container or cluster run is claimed here.
+The executed local, Docker, pipeline, rollout, and port-forward test logs are in `evidence/logs/`. Docker and the one-node `kind` cluster were run locally. The cluster remains local-only; its Rental and Availability Services are `ClusterIP` resources with no public ingress.
