@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option csharp_namespace = "Scm4059.Contracts";
+package scm4059.availability.v1;
+
+service Availability {
+  rpc GetAvailability (AvailabilityRequest) returns (AvailabilityReply);
+  rpc Reserve (ReservationChange) returns (ChangeReply);
+  rpc Adjust (ReservationChange) returns (ChangeReply);
+  rpc Release (ReleaseRequest) returns (ChangeReply);
+  rpc Reset (ResetRequest) returns (ResetReply);
+}
+
+message AvailabilityRequest { string resource_id = 1; }
+message AvailabilityReply {
+  string resource_id = 1;
+  string resource_name = 2;
+  int32 capacity = 3;
+  int32 remaining_capacity = 4;
+}
+message ReservationChange {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 credits = 3;
+}
+message ReleaseRequest { string transaction_id = 1; }
+message ChangeReply {
+  string resource_id = 1;
+  int32 remaining_capacity = 2;
+}
+message ResetRequest { bool confirm = 1; }
+message ResetReply { bool reset = 1; }

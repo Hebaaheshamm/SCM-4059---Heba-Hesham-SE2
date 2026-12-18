@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: SCM-4059 Rental API
+  version: 1.0.0
+  description: Equipment rental transactions backed by shared rental-credit availability.
+servers:
+  - url: http://localhost:5001
+security:
+  - bearerAuth: []
+paths:
+  /api/transactions:
+    post:
+      summary: Create a rental transaction
+      description: Reserves quantity multiplied by rentalDays credits through Service B. Rental days must be 1–4.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RentalRequest' }
+            examples:
+              validRental:
+                value: { resourceId: '4059-R1', equipmentName: 'Camera kit', renter: 'demo-user', quantity: 2, rentalDays: 3 }
+      responses:
+        '201':
+          description: Rental created and credits reserved
+          content:
+            application/json:
+              example: { id: '9aa1228d9cfa4cecb07b', resourceId: '4059-R1', equipmentName: 'Camera kit', renter: 'demo-user', quantity: 2, rentalDays: 3, credits: 6, status: 'Active' }
+        '400': { description: Invalid request or rental-day rule violation }
+        '401': { description: Missing or invalid JWT }
+        '409': { description: Insufficient credits }
+        '503': { description: Availability service unavailable }
+    get:
+      summary: List in-memory rental transactions
+      responses:
+        '200': { description: Current transactions }
+        '401': { description: Missing or invalid JWT }
+  /api/transactions/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Get a rental by ID
+      responses:
+        '200': { description: Rental record }
+        '404': { description: Rental not found }
+    put:
+      summary: Adjust a rental
+      description: Administrator only. The resource ID cannot change; credits are adjusted atomically by Service B.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RentalRequest' }
+            examples:
+              adjustedRental:
+                value: { resourceId: '4059-R1', equipmentName: 'Camera kit', renter: 'demo-user', quantity: 1, rentalDays: 4 }
+      responses:
+        '200': { description: Rental updated }
+        '400': { description: Invalid request }
+        '403': { description: Valid token lacks administrator role }
+        '404': { description: Rental not found }
+        '409': { description: Insufficient credits or rental is cancelled }
+    delete:
+      summary: Cancel a rental and release credits
+      description: Administrator only. A second cancellation is rejected with 409.
+      responses:
+        '204': { description: Rental cancelled }
+        '403': { description: Valid token lacks administrator role }
+        '404': { description: Rental not found }
+        '409': { description: Rental was already cancelled }
+  /api/admin/reset:
+    post:
+      summary: Reset transactions and seed availability
+      description: Administrator only. Clears in-memory records and resets the three configured capacities.
+      responses:
+        '200': { description: State reset }
+        '403': { description: Valid token lacks administrator role }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RentalRequest:
+      type: object
+      required: [resourceId, equipmentName, renter, quantity, rentalDays]
+      properties:
+        resourceId: { type: string, enum: ['4059-R1', '4059-R2', '4059-R3'] }
+        equipmentName: { type: string, maxLength: 100, example: 'Camera kit' }
+        renter: { type: string, maxLength: 100, example: 'demo-user' }
+        quantity: { type: integer, minimum: 1, maximum: 10000, example: 2 }
+        rentalDays: { type: integer, minimum: 1, maximum: 4, example: 3 }

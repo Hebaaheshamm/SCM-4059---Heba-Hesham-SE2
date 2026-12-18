@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:t="urn:scm:4059:equipment">
+  <s:Header />
+  <s:Body>
+    <t:GetAvailability>
+      <t:resourceId>not-a-resource</t:resourceId>
+    </t:GetAvailability>
+  </s:Body>
+</s:Envelope>

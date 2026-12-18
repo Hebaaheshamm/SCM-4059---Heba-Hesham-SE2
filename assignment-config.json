@@ -1,0 +1,18 @@
+{
+  "assignmentNumber": 4059,
+  "project": "Equipment",
+  "serviceA": "Rental",
+  "serviceB": "Rental credits",
+  "namespace": "scm-4059",
+  "businessRule": {
+    "unit": "credit",
+    "creditsPerRental": "quantity * rentalDays",
+    "minimumRentalDays": 1,
+    "maximumRentalDays": 4
+  },
+  "resources": [
+    { "id": "4059-R1", "name": "Rental credits 1", "capacity": 4079 },
+    { "id": "4059-R2", "name": "Rental credits 2", "capacity": 4084 },
+    { "id": "4059-R3", "name": "Rental credits 3", "capacity": 4089 }
+  ]
+}

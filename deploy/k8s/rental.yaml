@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rental
+  namespace: scm-4059
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: rental }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  template:
+    metadata:
+      labels: { app: rental }
+    spec:
+      containers:
+        - name: rental
+          image: scm-4059-rental:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080, protocol: TCP }
+          env:
+            - { name: Http__Port, value: "8080" }
+            - { name: Availability__Address, value: "http://availability.scm-4059.svc.cluster.local:8080" }
+            - { name: Jwt__Issuer, value: "scm-4059.local" }
+            - { name: Jwt__Audience, value: "scm-4059-rental-api" }
+            - name: Jwt__SigningKey
+              valueFrom:
+                secretKeyRef: { name: scm-4059-jwt, key: Jwt__SigningKey }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rental
+  namespace: scm-4059
+spec:
+  type: ClusterIP
+  selector: { app: rental }
+  ports:
+    - { name: http, port: 8080, targetPort: http, protocol: TCP }

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="CoreWCF.Http" Version="1.9.2" />
+    <PackageReference Include="CoreWCF.Primitives" Version="1.9.2" />
+    <PackageReference Include="Grpc.Net.ClientFactory" Version="2.85.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <ProjectReference Include="../Contracts/Contracts.csproj" />
+    <Content Include="../../assignment-config.json" Link="assignment-config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/openapi.yaml" Link="openapi.yaml" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../docs/openapi.yaml')" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.34.0" />
+    <PackageReference Include="Grpc.Core.Api" Version="2.85.0" />
+    <Content Include="../../assignment-config.json" Link="assignment-config.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Grpc.Tools" Version="2.85.0" PrivateAssets="All" />
+    <Protobuf Include="availability.proto" GrpcServices="Both" />
+  </ItemGroup>
+</Project>

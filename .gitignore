@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.env
+.env.*
+!.env.example
+k8s/secret.yaml
+deploy/k8s/secret.yaml
+artifacts/
+evidence/logs/*.private.log
+*.user
+*.suo

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: availability
+  namespace: scm-4059
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: availability }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  template:
+    metadata:
+      labels: { app: availability }
+    spec:
+      containers:
+        - name: availability
+          image: scm-4059-availability:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: grpc, containerPort: 8080, protocol: TCP }
+          env:
+            - { name: Grpc__Port, value: "8080" }
+          readinessProbe:
+            tcpSocket: { port: grpc }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: { port: grpc }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: availability
+  namespace: scm-4059
+spec:
+  type: ClusterIP
+  selector: { app: availability }
+  ports:
+    - { name: grpc, port: 8080, targetPort: grpc, protocol: TCP }
