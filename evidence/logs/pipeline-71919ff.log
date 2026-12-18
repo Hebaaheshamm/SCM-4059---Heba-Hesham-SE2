@@ -1,0 +1,210 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Contracts -> C:\Users\heba hesham\Documents\Codex\2026-12-18\new-chat\outputs\SCM-4059\src\Contracts\bin\Release\net10.0\Contracts.dll
+  ApiTestClient -> C:\Users\heba hesham\Documents\Codex\2026-12-18\new-chat\outputs\SCM-4059\tests\ApiTestClient\bin\Release\net10.0\ApiTestClient.dll
+  Rental.Service -> C:\Users\heba hesham\Documents\Codex\2026-12-18\new-chat\outputs\SCM-4059\src\Rental.Service\bin\Release\net10.0\Rental.Service.dll
+  Availability.Service -> C:\Users\heba hesham\Documents\Codex\2026-12-18\new-chat\outputs\SCM-4059\src\Availability.Service\bin\Release\net10.0\Availability.Service.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.21
+Service health: {"status":"ok","service":"rental"}
+PASS: REST rejects a missing token
+PASS: runtime OpenAPI document is available
+PASS: OpenAPI example document is available
+PASS: REST rejects an invalid signature
+PASS: REST validates JWT issuer
+PASS: REST validates JWT expiry
+PASS: REST validates JWT audience
+PASS: WebSocket handshake rejects a missing token
+PASS: WebSocket handshake rejects an invalid token
+PASS: initial R1 capacity is 4079
+PASS: rental-days upper boundary rejects 5
+PASS: REST creates a rental and reserves credits
+PASS: credit rule equals quantity × days
+PASS: REST reads transaction by ID
+PASS: SOAP availability request succeeds: OK <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm:4059:equipment"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4059-R1</ResourceId><ResourceName>Rental credits 1</ResourceName><Capacity>4079</Capacity><RemainingCapacity>4077</RemainingCapacity></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+PASS: SOAP availability reflects a REST-created rental
+PASS: SOAP returns a Fault for an invalid resource ID
+PASS: insufficient capacity is rejected
+PASS: rejected insufficient-capacity request leaves state unchanged
+PASS: valid non-admin token cannot update
+PASS: valid non-admin token cannot delete
+PASS: administrator updates a rental through REST: OK {"id":"b7a9f3e113874e00bb4850e008b07d26","resourceId":"4059-R1","equipmentName":"Camera kit","renter":"demo-user","quantity":2,"rentalDays":2,"credits":4,"status":"Active","createdAt":"2026-12-18T19:20:54.4501464+00:00","updatedAt":"2026-12-18T19:20:54.5578624+00:00"}
+PASS: update adjusts reserved credits
+PASS: administrator cancels and releases a rental
+PASS: duplicate release is rejected
+PASS: cancel and rejected duplicate release preserve capacity
+PASS: cancelled transaction remains readable
+PASS: WebSocket reports an invalid resource subscription
+PASS: WebSocket acknowledges a valid subscription
+PASS: WebSocket test rental is created
+PASS: WebSocket delivers created event on the subscribed connection
+PASS: WebSocket test rental is updated
+PASS: WebSocket delivers updated event
+PASS: WebSocket test rental is cancelled
+PASS: WebSocket delivers cancellation event
+PASS: SOAP WSDL is available
+PASS: administrator can reset initial state
+PASS: reset restores all personalised seed capacity
+RESULT: all integration checks passed
+PASS: failure-mode service starts with an empty transaction set
+PASS: failure-mode transaction store is empty before gRPC failure
+PASS: REST does not report success when gRPC is unreachable
+PASS: failed gRPC reservation leaves transaction state unchanged
+RESULT: all gRPC-failure checks passed
+RESULT: build and all local REST, gRPC, SOAP, WebSocket, JWT, and role checks passed.
+Building scm-4059-rental:1.0.71919ff
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 356B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.3s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 99B done
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+#5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.0s done
+#5 DONE 0.1s
+
+#6 [runtime 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 10.06kB done
+#7 DONE 0.0s
+
+#8 [build 2/4] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/4] COPY . .
+#9 DONE 0.1s
+
+#10 [build 4/4] RUN dotnet publish src/Rental.Service/Rental.Service.csproj -c Release -o /out
+#10 0.921   Determining projects to restore...
+#10 9.946   Restored /src/src/Rental.Service/Rental.Service.csproj (in 8.73 sec).
+#10 14.76   Restored /src/src/Contracts/Contracts.csproj (in 13.55 sec).
+#10 16.11   Contracts -> /src/src/Contracts/bin/Release/net10.0/Contracts.dll
+#10 17.13   Rental.Service -> /src/src/Rental.Service/bin/Release/net10.0/Rental.Service.dll
+#10 17.15   Rental.Service -> /out/
+#10 DONE 17.2s
+
+#11 [runtime 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [runtime 3/3] COPY --from=build /out .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:83a36c1a47464b8a012ccadcb48cdf49d6eee236811e90ef617bcf599b32a628 done
+#13 exporting config sha256:51d47465112496d24e8e56577b3d65a911e6d3a86a764dfaa30ea0de284c48ae done
+#13 exporting attestation manifest sha256:0cf803a86a776f9001a775948c7f8f854c7db866bf12f41549eeb01fd89ebcc6 0.0s done
+#13 exporting manifest list sha256:3fecf711e3ff6fb416a67c7a4e01f501d05c10e052d4e0e9286dd666e52d9a4a 0.0s done
+#13 naming to docker.io/library/scm-4059-rental:1.0.71919ff done
+#13 unpacking to docker.io/library/scm-4059-rental:1.0.71919ff done
+#13 DONE 0.1s
+Building scm-4059-availability:1.0.71919ff
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 374B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 99B done
+#4 DONE 0.0s
+
+#5 [runtime 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.99kB done
+#7 DONE 0.0s
+
+#8 [build 2/4] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/4] COPY . .
+#9 CACHED
+
+#10 [build 4/4] RUN dotnet publish src/Availability.Service/Availability.Service.csproj -c Release -o /out
+#10 0.649   Determining projects to restore...
+#10 11.98   Restored /src/src/Contracts/Contracts.csproj (in 11.04 sec).
+#10 11.98   Restored /src/src/Availability.Service/Availability.Service.csproj (in 11.04 sec).
+#10 13.26   Contracts -> /src/src/Contracts/bin/Release/net10.0/Contracts.dll
+#10 13.75   Availability.Service -> /src/src/Availability.Service/bin/Release/net10.0/Availability.Service.dll
+#10 13.79   Availability.Service -> /out/
+#10 DONE 13.9s
+
+#11 [runtime 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [runtime 3/3] COPY --from=build /out .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:ddc63136f8a90b386584bdcb39b590cd0bbcd6a6cedf2dd9cbd68cf0c1f28022 done
+#13 exporting config sha256:46852f5601f2680d367225d56152cd7fd35716b1de633455e34d9d005b046c31 done
+#13 exporting attestation manifest sha256:b9f6cbc867ee7115404389400eb3dbe65c019e2c968aa2db1261db916db520e0 0.0s done
+#13 exporting manifest list sha256:2cd8fe36e5956e7309fe35c11422bbcdf328c461caff4da5b2c55ec0f02f0bea 0.0s done
+#13 naming to docker.io/library/scm-4059-availability:1.0.71919ff done
+#13 unpacking to docker.io/library/scm-4059-availability:1.0.71919ff
+#13 unpacking to docker.io/library/scm-4059-availability:1.0.71919ff done
+#13 DONE 0.1s
+Using Kubernetes context kind-scm-4059
+Image: "scm-4059-rental:1.0.71919ff" with ID "sha256:3fecf711e3ff6fb416a67c7a4e01f501d05c10e052d4e0e9286dd666e52d9a4a" not yet present on node "scm-4059-control-plane", loading...
+Image: "scm-4059-availability:1.0.71919ff" with ID "sha256:2cd8fe36e5956e7309fe35c11422bbcdf328c461caff4da5b2c55ec0f02f0bea" not yet present on node "scm-4059-control-plane", loading...
+namespace/scm-4059 unchanged
+secret/scm-4059-jwt configured
+deployment.apps/availability configured
+service/availability unchanged
+deployment.apps/rental configured
+service/rental unchanged
+deployment.apps/rental image updated
+deployment.apps/availability image updated
+Waiting for deployment "availability" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "availability" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "availability" rollout to finish: 1 old replicas are pending termination...
+deployment "availability" successfully rolled out
+deployment "rental" successfully rolled out
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/availability   1/1     1            1           6m39s
+deployment.apps/rental         1/1     1            1           6m39s
+
+NAME                                READY   STATUS        RESTARTS   AGE
+pod/availability-5f6c768988-gfdgx   0/1     Completed     0          6m38s
+pod/availability-766b46649f-qkkmd   1/1     Running       0          6s
+pod/rental-57f7d678f9-qrgfh         1/1     Terminating   0          4m33s
+pod/rental-79c6d58f9b-jnb4q         1/1     Running       0          6s
+
+NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/availability   ClusterIP   10.96.142.253   <none>        8080/TCP   6m39s
+service/rental         ClusterIP   10.96.249.32    <none>        8080/TCP   6m38s
+RESULT: pipeline passed for commit 71919ff with image tag 1.0.71919ff.

@@ -13,7 +13,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 55.3176ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 50.4661ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -21,7 +21,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Reserve'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - 200 - application/grpc 2.2871ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - 200 - application/grpc 2.3338ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -29,7 +29,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1595ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1705ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -39,7 +39,7 @@ info: Grpc.AspNetCore.Server.ServerCallHandler[7]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 0 application/grpc 8.0159ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 0 application/grpc 8.3237ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -47,7 +47,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1247ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1548ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -57,7 +57,7 @@ info: Grpc.AspNetCore.Server.ServerCallHandler[7]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Reserve'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - 200 0 application/grpc 0.2738ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - 200 0 application/grpc 0.2165ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -65,7 +65,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0833ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1077ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -73,7 +73,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Adjust'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust - 200 - application/grpc 0.4611ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust - 200 - application/grpc 0.4811ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -81,7 +81,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0784ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0804ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -89,7 +89,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Release'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release - 200 - application/grpc 0.6838ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release - 200 - application/grpc 0.7578ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -97,7 +97,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0762ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0809ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -105,7 +105,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1290ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.1779ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -113,7 +113,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Reserve'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - 200 - application/grpc 0.1063ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve - 200 - application/grpc 0.0981ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -121,7 +121,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Adjust'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust - 200 - application/grpc 0.1498ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust - 200 - application/grpc 0.1231ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -129,7 +129,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Release'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release - 200 - application/grpc 0.1258ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release - 200 - application/grpc 0.1139ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reset - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -137,7 +137,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/Reset'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reset - 200 - application/grpc 1.0939ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reset - 200 - application/grpc 1.0675ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - application/grpc -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -145,4 +145,4 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'gRPC - /scm4059.availability.v1.Availability/GetAvailability'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0962ms
+      Request finished HTTP/2 POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability - 200 - application/grpc 0.0932ms

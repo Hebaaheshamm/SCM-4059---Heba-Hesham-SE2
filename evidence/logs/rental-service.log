@@ -23,7 +23,7 @@ info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: GET /health'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/health - 200 - application/json;+charset=utf-8 46.2615ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/health - 200 - application/json;+charset=utf-8 46.1160ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - - -
 info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
@@ -32,7 +32,7 @@ info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
       AuthenticationScheme: Bearer was challenged.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 5.8477ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 5.7035ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/openapi/v1.json - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -42,7 +42,7 @@ info: Microsoft.AspNetCore.Mvc.Infrastructure.DefaultActionDescriptorCollectionP
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/openapi/v1.json - 200 - application/json;charset=utf-8 88.1546ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/openapi/v1.json - 200 - application/json;charset=utf-8 91.9713ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/openapi.yaml - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -52,7 +52,7 @@ info: Microsoft.AspNetCore.Http.Result.ContentResult[2]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: GET /openapi.yaml'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/openapi.yaml - 200 3920 application/yaml 4.8231ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/openapi.yaml - 200 3920 application/yaml 5.2489ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - - -
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
@@ -74,7 +74,7 @@ info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
       AuthenticationScheme: Bearer was challenged.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 14.4785ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 14.6170ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - - -
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
@@ -91,25 +91,25 @@ info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
       AuthenticationScheme: Bearer was challenged.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 22.5360ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 23.8059ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - - -
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
       Failed to validate the token.
-      Microsoft.IdentityModel.Tokens.SecurityTokenInvalidLifetimeException: IDX10224: Lifetime validation failed. The NotBefore (UTC): '12/18/2026 7:13:21 PM' is after Expires (UTC): '12/18/2026 7:09:21 PM'.
+      Microsoft.IdentityModel.Tokens.SecurityTokenInvalidLifetimeException: IDX10224: Lifetime validation failed. The NotBefore (UTC): '12/18/2026 7:19:54 PM' is after Expires (UTC): '12/18/2026 7:15:54 PM'.
          at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
          at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
          at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
          at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[7]
-      Bearer was not authenticated. Failure message: IDX10224: Lifetime validation failed. The NotBefore (UTC): '12/18/2026 7:13:21 PM' is after Expires (UTC): '12/18/2026 7:09:21 PM'.
+      Bearer was not authenticated. Failure message: IDX10224: Lifetime validation failed. The NotBefore (UTC): '12/18/2026 7:19:54 PM' is after Expires (UTC): '12/18/2026 7:15:54 PM'.
 info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
       Authorization failed. These requirements were not met:
       DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
       AuthenticationScheme: Bearer was challenged.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 3.2929ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 3.5293ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - - -
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
@@ -126,7 +126,7 @@ info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
       AuthenticationScheme: Bearer was challenged.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 0.6271ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions - 401 0 - 0.6976ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/ws - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -134,7 +134,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint '/ws'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/ws - 401 0 - 1.6724ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/ws - 401 0 - 1.7302ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/ws - - -
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
@@ -155,7 +155,7 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint '/ws'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/ws - 401 0 - 0.1825ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/ws - 401 0 - 0.2316ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -167,7 +167,7 @@ info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: POST /api/transactions/'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 400 - application/problem+json 40.0803ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 400 - application/problem+json 37.9274ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -177,9 +177,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 28.8071ms - 200
+      Received HTTP response headers after 29.9155ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 32.7907ms - 200
+      End processing HTTP request after 34.0302ms - 200
 info: Microsoft.AspNetCore.Http.Result.CreatedResult[1]
       Setting HTTP status code 201.
 info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
@@ -187,9 +187,9 @@ info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: POST /api/transactions/'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 201 - application/json;+charset=utf-8 68.0205ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 201 - application/json;+charset=utf-8 69.3369ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - - -
+      Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: GET /api/transactions/{id}'
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
@@ -199,7 +199,7 @@ info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: GET /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 200 - application/json;+charset=utf-8 0.4567ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 200 - application/json;+charset=utf-8 0.6128ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/soap/availability - text/xml;+charset=utf-8 213
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
@@ -207,11 +207,11 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 1.9505ms - 200
+      Received HTTP response headers after 2.1251ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 2.0071ms - 200
+      End processing HTTP request after 2.1971ms - 200
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/soap/availability - 200 420 text/xml;+charset=utf-8 65.7452ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/soap/availability - 200 420 text/xml;+charset=utf-8 66.4615ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/soap/availability - text/xml;+charset=utf-8 220
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
@@ -219,13 +219,13 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 9.1421ms - 200
+      Received HTTP response headers after 9.6395ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 9.1889ms - 200
+      End processing HTTP request after 9.6886ms - 200
 info: Grpc.Net.Client.Internal.GrpcCall[3]
       Call failed with gRPC error status. Status code: 'NotFound', Message: 'Resource 'not-a-resource' was not found.'.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/soap/availability - 500 208 text/xml;+charset=utf-8 18.3324ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/soap/availability - 500 208 text/xml;+charset=utf-8 19.4254ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -235,9 +235,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 0.7282ms - 200
+      Received HTTP response headers after 0.8162ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 0.7732ms - 200
+      End processing HTTP request after 0.8752ms - 200
 info: Grpc.Net.Client.Internal.GrpcCall[3]
       Call failed with gRPC error status. Status code: 'FailedPrecondition', Message: 'Insufficient rental credits.'.
 info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[1]
@@ -247,27 +247,27 @@ info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: POST /api/transactions/'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 409 - application/json;+charset=utf-8 2.1542ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 409 - application/json;+charset=utf-8 2.5433ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - application/json;+charset=utf-8 -
+      Request starting HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
       Authorization failed. These requirements were not met:
       RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (admin)
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
       AuthenticationScheme: Bearer was forbidden.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 403 0 - 1.5959ms
+      Request finished HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 403 0 - 1.3530ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - - -
+      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - - -
 info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
       Authorization failed. These requirements were not met:
       RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (admin)
 info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
       AuthenticationScheme: Bearer was forbidden.
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 403 0 - 0.2075ms
+      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 403 0 - 0.2597ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - application/json;+charset=utf-8 -
+      Request starting HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: PUT /api/transactions/{id}'
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
@@ -275,9 +275,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 0.8743ms - 200
+      Received HTTP response headers after 1.0444ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 0.9102ms - 200
+      End processing HTTP request after 1.0868ms - 200
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
       Setting HTTP status code 200.
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
@@ -285,9 +285,9 @@ info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: PUT /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 200 - application/json;+charset=utf-8 2.7298ms
+      Request finished HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 200 - application/json;+charset=utf-8 3.3464ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - - -
+      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: DELETE /api/transactions/{id}'
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
@@ -295,17 +295,17 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 1.5934ms - 200
+      Received HTTP response headers after 1.4991ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 1.6248ms - 200
+      End processing HTTP request after 1.5412ms - 200
 info: Microsoft.AspNetCore.Http.Result.NoContentResult[1]
       Setting HTTP status code 204.
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: DELETE /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 204 - - 3.2693ms
+      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 204 - - 3.3323ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - - -
+      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: DELETE /api/transactions/{id}'
 info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[1]
@@ -315,9 +315,9 @@ info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: DELETE /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 409 - application/json;+charset=utf-8 0.1982ms
+      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 409 - application/json;+charset=utf-8 0.2922ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - - -
+      Request starting HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: GET /api/transactions/{id}'
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
@@ -327,7 +327,7 @@ info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: GET /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/c0e2bc3348bc4ecdb5d11da61cc2895a - 200 - application/json;+charset=utf-8 0.1623ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/api/transactions/b7a9f3e113874e00bb4850e008b07d26 - 200 - application/json;+charset=utf-8 0.2583ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/ws - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -337,9 +337,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/GetAvailability
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 0.7052ms - 200
+      Received HTTP response headers after 0.747ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 0.7538ms - 200
+      End processing HTTP request after 0.809ms - 200
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -349,9 +349,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reserve
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 0.4398ms - 200
+      Received HTTP response headers after 0.4559ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 0.4723ms - 200
+      End processing HTTP request after 0.4887ms - 200
 info: Microsoft.AspNetCore.Http.Result.CreatedResult[1]
       Setting HTTP status code 201.
 info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
@@ -359,9 +359,9 @@ info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: POST /api/transactions/'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 201 - application/json;+charset=utf-8 2.4903ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/transactions - 201 - application/json;+charset=utf-8 2.3526ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/be6fa4f307ec41158c990638c3d906c9 - application/json;+charset=utf-8 -
+      Request starting HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/8112cf74082e4f89a749ee740624e919 - application/json;+charset=utf-8 -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: PUT /api/transactions/{id}'
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
@@ -369,9 +369,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Adjust
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 0.4966ms - 200
+      Received HTTP response headers after 0.5511ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 0.5232ms - 200
+      End processing HTTP request after 0.5841ms - 200
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
       Setting HTTP status code 200.
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
@@ -379,9 +379,9 @@ info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: PUT /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/be6fa4f307ec41158c990638c3d906c9 - 200 - application/json;+charset=utf-8 0.8840ms
+      Request finished HTTP/1.1 PUT http://127.0.0.1:5001/api/transactions/8112cf74082e4f89a749ee740624e919 - 200 - application/json;+charset=utf-8 1.0965ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/be6fa4f307ec41158c990638c3d906c9 - - -
+      Request starting HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/8112cf74082e4f89a749ee740624e919 - - -
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
       Executing endpoint 'HTTP: DELETE /api/transactions/{id}'
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
@@ -389,23 +389,23 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Release
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 0.4448ms - 200
+      Received HTTP response headers after 0.4894ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 0.4633ms - 200
+      End processing HTTP request after 0.5168ms - 200
 info: Microsoft.AspNetCore.Http.Result.NoContentResult[1]
       Setting HTTP status code 204.
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: DELETE /api/transactions/{id}'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/be6fa4f307ec41158c990638c3d906c9 - 204 - - 0.8653ms
+      Request finished HTTP/1.1 DELETE http://127.0.0.1:5001/api/transactions/8112cf74082e4f89a749ee740624e919 - 204 - - 0.9262ms
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint '/ws'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/ws - 101 - - 20.9284ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/ws - 101 - - 19.7515ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 GET http://127.0.0.1:5001/soap/availability?wsdl - - -
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 GET http://127.0.0.1:5001/soap/availability?wsdl - 200 - text/xml;+charset=UTF-8 35.9924ms
+      Request finished HTTP/1.1 GET http://127.0.0.1:5001/soap/availability?wsdl - 200 - text/xml;+charset=UTF-8 33.8267ms
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://127.0.0.1:5001/api/admin/reset - - 0
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
@@ -415,9 +415,9 @@ info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[100]
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[100]
       Sending HTTP request POST http://127.0.0.1:5002/scm4059.availability.v1.Availability/Reset
 info: System.Net.Http.HttpClient.AvailabilityClient.ClientHandler[101]
-      Received HTTP response headers after 1.9837ms - 200
+      Received HTTP response headers after 1.9601ms - 200
 info: System.Net.Http.HttpClient.AvailabilityClient.LogicalHandler[101]
-      End processing HTTP request after 2.0256ms - 200
+      End processing HTTP request after 2.0051ms - 200
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
       Setting HTTP status code 200.
 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
@@ -425,4 +425,4 @@ info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: POST /api/admin/reset'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/admin/reset - 200 - application/json;+charset=utf-8 4.9752ms
+      Request finished HTTP/1.1 POST http://127.0.0.1:5001/api/admin/reset - 200 - application/json;+charset=utf-8 5.3342ms
