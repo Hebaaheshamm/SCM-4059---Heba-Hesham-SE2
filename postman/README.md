@@ -12,5 +12,6 @@
 5. For gRPC, create a Postman gRPC request for `localhost:5002`, import `../src/Contracts/availability.proto` as the service definition, then invoke `Availability/GetAvailability` with `{"resourceId":"4059-R1"}`.
 6. For WebSocket, create a Postman WebSocket request for `ws://localhost:5001/ws`. Add `Authorization: Bearer <user token>` in Headers, connect, then send `{"action":"subscribe","resourceId":"4059-R1"}`. Send another rental POST from the collection to see the created event.
 7. Request 9 resets demo state and initial capacities. Finish with `docker compose down` when the demo is over.
+8. The assignment also requires a live code/config change. Before ending the demo, edit `assignment-config.json` and change `businessRule.maximumRentalDays` from `4` to `3`. Run `docker compose up --build -d`, then send a valid rental POST with `rentalDays: 4`; it should now return `400`. Restore the value to `4` and run `docker compose up --build -d` again after the demo.
 
 The collection and environment contain no real token or signing key. Tokens are generated locally for each demo session.

@@ -117,7 +117,7 @@ SOAP and gRPC have no public ingress. Demonstrate pod replacement with the comma
 
 ## Individual demonstration checklist
 
-The course requires a live code or configuration change during the individual demonstration. A short reproducible choice is to change `maximumRentalDays` in `assignment-config.json`, update the matching expectation in `tests/ApiTestClient/Program.cs`, run `pwsh ./scripts/test.ps1`, then restore the assigned 1–4 rule before final submission. This repository provides a starting test harness; the live individual change and instructor access cannot be recorded as completed here.
+The course requires a live code or configuration change during the individual demonstration. With the local Docker services running, change `businessRule.maximumRentalDays` in `assignment-config.json` from `4` to `3`, save, and run `docker compose up --build -d`. In Postman, send a valid rental request with `rentalDays: 4` and show the `400` validation response. Restore the value to `4` and run `docker compose up --build -d` again after the demonstration. The live individual change and instructor access cannot be recorded as completed here.
 
 ## Sources and attribution
 

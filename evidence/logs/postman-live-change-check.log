@@ -1,0 +1,2 @@
+maximumRentalDays=3, rentalDays=4 => 400
+maximumRentalDays=4 restored, rentalDays=4 => 201 credits=4
