@@ -10,7 +10,11 @@ if (Test-Path -LiteralPath $envFile) {
     if ($keyLine) { $key = $keyLine.Substring('JWT_SIGNING_KEY='.Length) }
 }
 if (-not $key) {
-    $key = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+    $randomBytes = New-Object byte[] 48
+    $randomGenerator = [Security.Cryptography.RandomNumberGenerator]::Create()
+    try { $randomGenerator.GetBytes($randomBytes) }
+    finally { $randomGenerator.Dispose() }
+    $key = [Convert]::ToBase64String($randomBytes)
     [IO.File]::WriteAllText($envFile, "JWT_SIGNING_KEY=$key`n", [Text.UTF8Encoding]::new($false))
 }
 if ([Text.Encoding]::UTF8.GetByteCount($key) -lt 32) { throw 'The local .env JWT_SIGNING_KEY must contain at least 32 UTF-8 bytes.' }

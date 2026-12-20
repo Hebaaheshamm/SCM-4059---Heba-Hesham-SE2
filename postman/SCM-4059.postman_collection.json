@@ -16,11 +16,11 @@
   "item": [
     {
       "name": "1 - Health check",
-      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health", "auth": { "type": "noauth" } }
+      "request": { "method": "GET", "header": [], "url": "http://localhost:5001/health", "auth": { "type": "noauth" } }
     },
     {
       "name": "2 - OpenAPI document",
-      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/openapi/v1.json", "auth": { "type": "noauth" } }
+      "request": { "method": "GET", "header": [], "url": "http://localhost:5001/openapi/v1.json", "auth": { "type": "noauth" } }
     },
     {
       "name": "3 - Create rental (user, expect 201)",
@@ -38,7 +38,7 @@
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 2,\n  \"rentalDays\": 3\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{baseUrl}}/api/transactions/"
+        "url": "http://localhost:5001/api/transactions/"
       }
     },
     {
@@ -48,12 +48,12 @@
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 1,\n  \"rentalDays\": 5\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{baseUrl}}/api/transactions/"
+        "url": "http://localhost:5001/api/transactions/"
       }
     },
     {
       "name": "5 - Get created rental",
-      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/transactions/{{transactionId}}" }
+      "request": { "method": "GET", "header": [], "url": "http://localhost:5001/api/transactions/{{transactionId}}" }
     },
     {
       "name": "6 - Update as user (expect 403)",
@@ -62,7 +62,7 @@
         "method": "PUT",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 1,\n  \"rentalDays\": 4\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+        "url": "http://localhost:5001/api/transactions/{{transactionId}}"
       }
     },
     {
@@ -72,7 +72,7 @@
         "method": "PUT",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 1,\n  \"rentalDays\": 4\n}", "options": { "raw": { "language": "json" } } },
-        "url": "{{baseUrl}}/api/transactions/{{transactionId}}",
+        "url": "http://localhost:5001/api/transactions/{{transactionId}}",
         "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }
       }
     },
@@ -82,7 +82,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/api/transactions/{{transactionId}}",
+        "url": "http://localhost:5001/api/transactions/{{transactionId}}",
         "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }
       }
     },
@@ -91,7 +91,7 @@
       "request": {
         "method": "POST",
         "header": [],
-        "url": "{{baseUrl}}/api/admin/reset",
+        "url": "http://localhost:5001/api/admin/reset",
         "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }
       }
     },
@@ -104,7 +104,7 @@
           { "key": "SOAPAction", "value": "urn:scm:4059:equipment/IAvailabilitySoap/GetAvailability" }
         ],
         "body": { "mode": "raw", "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:t=\"urn:scm:4059:equipment\">\n  <s:Header />\n  <s:Body>\n    <t:GetAvailability>\n      <t:resourceId>4059-R1</t:resourceId>\n    </t:GetAvailability>\n  </s:Body>\n</s:Envelope>", "options": { "raw": { "language": "xml" } } },
-        "url": "{{baseUrl}}/soap/availability",
+        "url": "http://localhost:5001/soap/availability",
         "auth": { "type": "noauth" }
       }
     }
