@@ -3,7 +3,7 @@
 1. Start Docker Desktop. From the repository root, run this single command. It builds and starts both services, runs the integration checks, then prints short lived user and administrator tokens:
 
    ```powershell
-   pwsh -NoProfile -File .\scripts\start-demo.ps1
+   .\scripts\start-demo.ps1
    ```
 
 2. In Postman, import `SCM-4059.postman_collection.json` and `SCM-4059-local.postman_environment.json`. Select the `SCM-4059 Local` environment and paste the printed values into `userToken` and `adminToken`. Keep these generated tokens out of Git.
@@ -15,3 +15,5 @@
 8. The assignment also requires a live code/config change. Before ending the demo, edit `assignment-config.json` and change `businessRule.maximumRentalDays` from `4` to `3`. Run `docker compose up --build -d`, then send a valid rental POST with `rentalDays: 4`; it should now return `400`. Restore the value to `4` and run `docker compose up --build -d` again after the demo.
 
 The collection and environment contain no real token or signing key. Tokens are generated locally for each demo session.
+
+This command works in Windows PowerShell 5.1. If PowerShell blocks the local script, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1` from the repository root.

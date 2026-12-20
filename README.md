@@ -34,11 +34,11 @@ Service A owns rental transactions and exposes REST, SOAP availability reads, an
 
 ## Build and local tests
 
-In PowerShell 7, from the repository root:
+From Windows PowerShell 5.1 or PowerShell 7 at the repository root:
 
 ```powershell
 dotnet build .\SCM-4059.slnx --configuration Release
-pwsh .\scripts\test.ps1
+.\scripts\test.ps1
 ```
 
 The integration script builds the solution, starts both local services, generates an ephemeral runtime JWT key if none is supplied, and runs the console client. It covers REST create/read/update/cancel, business-rule validation, insufficient credits and unchanged state, downstream gRPC failure and unchanged transaction state, SOAP response/WSDL/fault, WebSocket acknowledgement/error/created/updated/cancelled events on one connection, JWT signature/expiry/issuer/audience rejection, missing tokens, and 403 role checks. The labelled run output and service logs are written under `evidence/logs/`. The script stops its local service processes when it exits.
@@ -51,8 +51,8 @@ Generate a demo token at runtime:
 $env:Jwt__SigningKey = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
 $env:Jwt__Issuer = 'scm-4059.local'
 $env:Jwt__Audience = 'scm-4059-rental-api'
-$adminToken = pwsh -File .\scripts\issue-token.ps1 -Role admin -Subject demo-admin
-$userToken = pwsh -File .\scripts\issue-token.ps1 -Role user -Subject demo-user
+$adminToken = (& .\scripts\issue-token.ps1 -Role admin -Subject demo-admin).Trim()
+$userToken = (& .\scripts\issue-token.ps1 -Role user -Subject demo-user).Trim()
 ```
 
 The tokens are signed using HS256. Service A validates signature, expiry, issuer, and audience. Creation/read require a valid token; only `admin` role tokens can update, cancel, or reset. The scripts never write the signing key or generated tokens to repository files.
@@ -69,7 +69,7 @@ The executable console test client demonstrates the REST transaction, SOAP avail
 
 ## Postman demonstration
 
-The guided REST and SOAP Postman collection, environment template, and step-by-step protocol notes are in [postman](postman/). Start Docker Desktop and run `pwsh .\scripts\start-demo.ps1` from the repository root to build/start both services, run the integration checks, and generate short lived demo JWTs. The script stores the runtime signing key in the ignored local `.env` file; do not commit that file or paste generated tokens into a shared Postman workspace.
+The guided REST and SOAP Postman collection, environment template, and step-by-step protocol notes are in [postman](postman/). Start Docker Desktop and run `.\scripts\start-demo.ps1` from Windows PowerShell at the repository root to build/start both services, run the integration checks, and generate short lived demo JWTs. The script stores the runtime signing key in the ignored local `.env` file; do not commit that file or paste generated tokens into a shared Postman workspace.
 
 ## Docker
 
@@ -92,7 +92,7 @@ The Deployment and ClusterIP Service manifests are in [deploy/k8s](deploy/k8s/).
 
 ```powershell
 $env:JWT_SIGNING_KEY = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
-pwsh .\scripts\build-deploy.ps1
+.\scripts\build-deploy.ps1
 ```
 
 The script requires a Git commit, runs the complete local test stage first, stops on any failure, builds commit-tagged images, loads them into a `kind` cluster when applicable, applies the namespace and Secret, deploys both services, and waits for rollout. It writes a labelled pipeline log under `evidence/logs/`.
@@ -100,7 +100,7 @@ The script requires a Git commit, runs the complete local test stage first, stop
 The local Kubernetes API checks use loopback port-forwards and save a second labelled log:
 
 ```powershell
-pwsh .\scripts\test-k8s.ps1
+.\scripts\test-k8s.ps1
 ```
 
 This script creates a new ephemeral runtime signing key, updates the local Kubernetes Secret, restarts Rental, and then checks REST, gRPC, SOAP, WebSocket, JWT, and role behavior through the port-forwards on 5101/5102. The key is kept in process memory and the Kubernetes Secret; it is not written to a repository file.

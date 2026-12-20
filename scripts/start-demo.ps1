@@ -44,10 +44,11 @@ $testDll = Join-Path $repo 'tests/ApiTestClient/bin/Release/net10.0/ApiTestClien
 & dotnet $testDll integration
 if ($LASTEXITCODE -ne 0) { throw "Docker integration checks failed with exit code $LASTEXITCODE" }
 
-$userToken = (& pwsh -NoProfile -File (Join-Path $repo 'scripts/issue-token.ps1') -Role user -Subject heba-demo | Out-String).Trim()
-if ($LASTEXITCODE -ne 0) { throw 'Could not generate the user demo token.' }
-$adminToken = (& pwsh -NoProfile -File (Join-Path $repo 'scripts/issue-token.ps1') -Role admin -Subject heba-admin-demo | Out-String).Trim()
-if ($LASTEXITCODE -ne 0) { throw 'Could not generate the admin demo token.' }
+$tokenScript = Join-Path $repo 'scripts/issue-token.ps1'
+$userToken = (& $tokenScript -Role user -Subject heba-demo | Out-String).Trim()
+if (-not $?) { throw 'Could not generate the user demo token.' }
+$adminToken = (& $tokenScript -Role admin -Subject heba-admin-demo | Out-String).Trim()
+if (-not $?) { throw 'Could not generate the admin demo token.' }
 foreach ($token in @($userToken, $adminToken)) {
     if ($token.Length -lt 100 -or $token.Split('.').Count -ne 3) { throw 'Token generation did not return a valid JWT.' }
 }
