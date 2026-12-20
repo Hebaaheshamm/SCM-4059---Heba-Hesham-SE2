@@ -1,0 +1,112 @@
+{
+  "info": {
+    "_postman_id": "7b5e6fa2-4059-49ad-9b02-45c4059d3a10",
+    "name": "SCM-4059 Equipment Rental Demo",
+    "description": "A guided demo of the SCM-4059 rental REST API and SOAP availability endpoint. Import the companion environment and fill its userToken and adminToken locally before sending authenticated requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001", "type": "string" },
+    { "key": "transactionId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1 - Health check",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health", "auth": { "type": "noauth" } }
+    },
+    {
+      "name": "2 - OpenAPI document",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/openapi/v1.json", "auth": { "type": "noauth" } }
+    },
+    {
+      "name": "3 - Create rental (user, expect 201)",
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Rental created', function () { pm.response.to.have.status(201); });",
+            "if (pm.response.code === 201) { pm.environment.set('transactionId', pm.response.json().id); }"
+          ]
+        }
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 2,\n  \"rentalDays\": 3\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/transactions/"
+      }
+    },
+    {
+      "name": "4 - Reject 5 rental days (user, expect 400)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Rental days outside 1-4 are rejected', function () { pm.response.to.have.status(400); });"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 1,\n  \"rentalDays\": 5\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/transactions/"
+      }
+    },
+    {
+      "name": "5 - Get created rental",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/transactions/{{transactionId}}" }
+    },
+    {
+      "name": "6 - Update as user (expect 403)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Non-admin cannot update', function () { pm.response.to.have.status(403); });"] } }],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 1,\n  \"rentalDays\": 4\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+      }
+    },
+    {
+      "name": "7 - Update as admin (expect 200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin updated rental', function () { pm.response.to.have.status(200); });"] } }],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"resourceId\": \"4059-R1\",\n  \"equipmentName\": \"Camera kit\",\n  \"renter\": \"Heba\",\n  \"quantity\": 1,\n  \"rentalDays\": 4\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/transactions/{{transactionId}}",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }
+      }
+    },
+    {
+      "name": "8 - Cancel as admin (expect 204)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin cancelled rental', function () { pm.response.to.have.status(204); });"] } }],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/transactions/{{transactionId}}",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }
+      }
+    },
+    {
+      "name": "9 - Reset demo state as admin",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/admin/reset",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }
+      }
+    },
+    {
+      "name": "10 - SOAP GetAvailability",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "urn:scm:4059:equipment/IAvailabilitySoap/GetAvailability" }
+        ],
+        "body": { "mode": "raw", "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:t=\"urn:scm:4059:equipment\">\n  <s:Header />\n  <s:Body>\n    <t:GetAvailability>\n      <t:resourceId>4059-R1</t:resourceId>\n    </t:GetAvailability>\n  </s:Body>\n</s:Envelope>", "options": { "raw": { "language": "xml" } } },
+        "url": "{{baseUrl}}/soap/availability",
+        "auth": { "type": "noauth" }
+      }
+    }
+  ]
+}

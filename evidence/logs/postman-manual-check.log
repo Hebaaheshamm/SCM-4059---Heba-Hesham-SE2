@@ -1,0 +1,11 @@
+Postman request sequence check
+Health: 200
+OpenAPI: 200
+Create: 201 credits=6
+Invalid days: 400
+Get: 200
+User update: 403
+Admin update: 200 credits=4
+Admin cancel: 204
+Reset: 200 reset=True
+SOAP unquoted SOAPAction: 200

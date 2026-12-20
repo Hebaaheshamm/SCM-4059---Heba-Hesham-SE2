@@ -67,6 +67,10 @@ The tokens are signed using HS256. Service A validates signature, expiry, issuer
 
 The executable console test client demonstrates the REST transaction, SOAP availability response and fault, and WebSocket notifications. The service-level SOAP operation reads live capacity through Service B's gRPC client rather than a duplicate copy of the seed data.
 
+## Postman demonstration
+
+The guided REST and SOAP Postman collection, environment template, and step-by-step protocol notes are in [postman](postman/). Start Docker Desktop and run `pwsh .\scripts\start-demo.ps1` from the repository root to build/start both services, run the integration checks, and generate short lived demo JWTs. The script stores the runtime signing key in the ignored local `.env` file; do not commit that file or paste generated tokens into a shared Postman workspace.
+
 ## Docker
 
 Docker Desktop must be running. The Compose ports bind to loopback only; SOAP and gRPC are for isolated local development.
