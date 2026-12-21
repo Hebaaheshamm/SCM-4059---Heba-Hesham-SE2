@@ -6,6 +6,7 @@ using Grpc.Core;
 using Grpc.Net.Client;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.OpenApi;
 using Microsoft.IdentityModel.Tokens;
 using Scm4059.Contracts;
 using Scm4059.Rental.Service;
@@ -32,7 +33,34 @@ builder.Services.AddSingleton<RentalStore>();
 builder.Services.AddSingleton<SubscriptionHub>();
 builder.Services.AddGrpcClient<Availability.AvailabilityClient>(options => options.Address = new Uri(grpcAddress))
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { EnableMultipleHttp2Connections = true });
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document, _, _) =>
+{
+    document.Components ??= new OpenApiComponents();
+    document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+    document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Paste a user or admin JWT token."
+    };
+
+    foreach (var (path, pathItem) in document.Paths)
+    {
+        if (!path.StartsWith("/api/", StringComparison.OrdinalIgnoreCase)) continue;
+        if (pathItem.Operations is null) continue;
+        foreach (var operation in pathItem.Operations.Values)
+        {
+            operation.Security ??= [];
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+            });
+        }
+    }
+
+    return Task.CompletedTask;
+}));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -61,6 +89,11 @@ var app = builder.Build();
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(30) });
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "SCM-4059 Rental API v1");
+    options.RoutePrefix = "swagger";
+});
 app.MapOpenApi();
 app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "rental" }));
 app.MapGet("/openapi.yaml", async (CancellationToken ct) =>

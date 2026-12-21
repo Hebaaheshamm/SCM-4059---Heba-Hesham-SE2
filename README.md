@@ -60,6 +60,7 @@ The tokens are signed using HS256. Service A validates signature, expiry, issuer
 ## REST, OpenAPI, SOAP, and WebSocket
 
 - Base URL: `http://localhost:5001`; OpenAPI JSON: `/openapi/v1.json`; included request/response examples: [docs/openapi.yaml](docs/openapi.yaml).
+- Interactive Swagger UI: `http://localhost:5001/swagger`. Use the **Authorize** button with a demo JWT from `scripts/start-demo.ps1` to try protected REST requests; omit the `Bearer ` prefix when pasting the token.
 - REST resource: `/api/transactions`; JSON requests require `resourceId`, `equipmentName`, `renter`, `quantity`, and `rentalDays`.
 - WebSocket: `ws://localhost:5001/ws`. Connect with `Authorization: Bearer <JWT>` and send `{"action":"subscribe","resourceId":"4059-R1"}`. Events contain `transactionId`, `resourceId`, `eventType`, and `remainingCapacity`.
 - SOAP endpoint: `/soap/availability`; WSDL: `/soap/availability?wsdl`. SOAP messages are unauthenticated inside the private service boundary. Example request bodies are in [soap](soap/).

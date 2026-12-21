@@ -6,6 +6,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
     <ProjectReference Include="../Contracts/Contracts.csproj" />
     <Content Include="../../assignment-config.json" Link="assignment-config.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../docs/openapi.yaml" Link="openapi.yaml" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../docs/openapi.yaml')" />
